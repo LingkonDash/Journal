@@ -1,0 +1,31 @@
+# Ignore all Markdown files
+*.md
+
+# Allow root README
+!/README.md
+
+# Ignore plaintext journal files
+*.txt
+*.text
+
+# Ignore GPG private keys and revocation certificates
+*.asc
+*.rev
+*.key
+*.private
+
+# Ignore GPG configuration and local keyrings
+.gnupg/
+
+# Ignore editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Ignore temporary and recovered files
+*.tmp
+*.bak
+*.swp
+*~
+recovered.*
