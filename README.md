@@ -8,6 +8,16 @@ This repository stores encrypted journal entries. Original readable files (`.md`
 
 ## 1. How the system works
 
+Fist the commands
+
+raw md file to encrypted gpg file.
+```bash 
+    gpg --output "Entries/2026/December/D25.md.gpg" \
+    --encrypt \
+    --recipient "lingkondashtrade@gmail.com" \
+    "Entries/2026/December/D25.md"
+```
+
 - **Obsidian / Markdown:** Writing and editing journal entries.
 - **GPG:** Encrypting and decrypting journal files.
 - **Git:** Tracking changes and managing versions.
