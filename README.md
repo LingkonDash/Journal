@@ -17,6 +17,10 @@ raw md file to encrypted gpg file.
     --recipient "lingkondashtrade@gmail.com" \
     "Entries/2026/December/D25.md"
 ```
+decrypt all files at once, 
+```bash
+    find . -type f -name "*.gpg" -print0 | while IFS= read -r -d '' file; do gpg --output "${file%.gpg}" --decrypt "$file"; done
+```
 
 - **Obsidian / Markdown:** Writing and editing journal entries.
 - **GPG:** Encrypting and decrypting journal files.
