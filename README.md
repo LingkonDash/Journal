@@ -39,7 +39,7 @@ My-Life-Journal/
 ├── Entries/
 │   ├── 2026/
 │   │   └── December/
-│   │       └── 2026-12-25.md.gpg
+│   │       └── D25.md.gpg
 │   │
 │   └── 2027/
 │       ├── January/
