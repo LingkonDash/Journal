@@ -29,3 +29,6 @@ Thumbs.db
 *.swp
 *~
 recovered.*
+
+# Never upload unencrypted journal entries
+Entries/**/*.md
