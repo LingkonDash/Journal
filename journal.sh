@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
@@ -12,21 +11,40 @@ ROOT="$(git rev-parse --show-toplevel 2>/dev/null)" || {
 }
 cd "$ROOT"
 
+# Date information (yesterday, since entries are written after midnight)
+read -r YEAR MONTH_NUM MONTH DAY TODAY < <(
+    date -d "yesterday" "+%Y %m %B %d %Y-%m-%d"
+)
+
+# Month prefix for filename hint (e.g. D30, J01, F14)
+case "$MONTH_NUM" in
+    01) PREFIX="J" ;;
+    02) PREFIX="F" ;;
+    03) PREFIX="M" ;;
+    04) PREFIX="A" ;;
+    05) PREFIX="M" ;;
+    06) PREFIX="J" ;;
+    07) PREFIX="J" ;;
+    08) PREFIX="A" ;;
+    09) PREFIX="S" ;;
+    10) PREFIX="O" ;;
+    11) PREFIX="N" ;;
+    12) PREFIX="D" ;;
+    *)
+        echo "Error: Unexpected month number: $MONTH_NUM"
+        exit 1
+        ;;
+esac
+
 # Ask for filename
 echo
-read -rp "Journal filename (e.g. D28): " NAME
+read -rp "Journal filename (e.g. ${PREFIX}${DAY}): " NAME
 
 # Validate filename
 if [[ ! "$NAME" =~ ^[A-Za-z0-9_-]+$ ]]; then
     echo "Invalid filename. Use letters, numbers, _ or - only."
     exit 1
 fi
-
-# Date information
-YEAR="$(date +%Y)"
-MONTH="$(date +%B)"
-TODAY="$(date +%Y-%m-%d)"
-WEEKDAY="$(date +%A)"
 
 # File locations
 DIR="Entries/$YEAR/$MONTH"
@@ -51,31 +69,7 @@ mkdir -p "$DIR"
 
 # Create journal template
 cat > "$PLAIN" <<EOF
-# Daily Journal — $TODAY ($WEEKDAY)
-
-### 1. What happened today?
--
-
-### 2. What did I accomplish?
--
-
-### 3. What did I learn?
--
-
-### 4. What was on my mind?
-
-
-### 5. One thought to reflect on
-**Today's question:**
-
-
-### 6. Tomorrow
-- Main priority:
-- One thing to avoid:
-
----
-
-**Today's rating:** /10
+# $TODAY — [One-line headline about the day]
 EOF
 
 # Cleanup verification file if script exits unexpectedly
@@ -93,6 +87,11 @@ while true; do
     echo "Opening journal: $PLAIN"
     nano "$PLAIN"
 
+    if [[ ! -s "$PLAIN" ]]; then
+        echo "Error: Journal is empty."
+        exit 1
+    fi
+
     echo
     echo "========================================"
     echo "             JOURNAL REVIEW"
@@ -101,27 +100,23 @@ while true; do
     echo
     echo "========================================"
 
-    read -rp "Is everything correct? [y/n]: " ANSWER
-
-    case "$ANSWER" in
-        [Yy])
-            break
-            ;;
-        [Nn])
-            echo "Reopening journal for editing..."
-            ;;
-        *)
-            echo "Please enter y or n."
-            ;;
-    esac
+    while true; do
+        read -rp "Is everything correct? [y/n]: " ANSWER
+        case "$ANSWER" in
+            [Yy])
+                break 2
+                ;;
+            [Nn])
+                echo "Reopening journal for editing..."
+                break
+                ;;
+            *)
+                echo "Please enter y or n."
+                ;;
+        esac
+    done
 
 done
-
-# Check that journal isn't empty
-if [[ ! -s "$PLAIN" ]]; then
-    echo "Error: Journal is empty."
-    exit 1
-fi
 
 # Encryption
 echo
@@ -148,7 +143,7 @@ if cmp -s "$PLAIN" "$TEST"; then
 
     echo
     echo "SUCCESS: Encryption verified."
-    
+
     # Remove plaintext files
     rm -- "$TEST"
     rm -- "$PLAIN"
