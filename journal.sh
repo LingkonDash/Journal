@@ -69,7 +69,7 @@ mkdir -p "$DIR"
 
 # Create journal template
 cat > "$PLAIN" <<EOF
-# $TODAY — [One-line headline about the day]
+# $MONTH $DAY, $YEAR — [One-line headline about the day]
 EOF
 
 # Cleanup verification file if script exits unexpectedly
