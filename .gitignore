@@ -4,9 +4,10 @@
 # Allow root README
 !/README.md
 
-# Ignore plaintext journal files
+# Ignore plaintext journal files and zip
 *.txt
 *.text
+*.zip
 
 # Ignore GPG private keys and revocation certificates
 *.asc
